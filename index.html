@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050810">
+<title>SmartTech | Assistência Técnica</title>
+
+<style>
+:root {
+  --blue: #00aaff;
+  --neon: #00d9ff;
+  --bg: #050810;
+  --card: #101827;
+  --text: #f4f8ff;
+  --muted: #a5b4c8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(5,8,16,.96);
+  border-bottom: 1px solid #12334b;
+  padding: 14px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--neon);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--neon);
+  font-size: 20px;
+  box-shadow: 0 0 15px #00aaff55;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--neon);
+}
+
+.hero {
+  min-height: 510px;
+  padding: 100px 7%;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 40%, #003c6955, transparent 55%),
+    linear-gradient(120deg, #050810, #091525);
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.tag {
+  color: var(--neon);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 66px);
+  margin: 20px 0;
+  line-height: 1.08;
+}
+
+h1 span {
+  color: var(--neon);
+  text-shadow: 0 0 20px #00aaff66;
+}
+
+.hero p, .section-description {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 580px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: #00111d;
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px solid var(--blue);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--neon);
+  box-shadow: 0 0 20px #00aaff66;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--neon);
+}
+
+section {
+  padding: 75px 7%;
+}
+
+.section-title {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.section-title span {
+  color: var(--neon);
+}
+
+.section-description {
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #18334b;
+  padding: 25px;
+  border-radius: 13px;
+  transition: .2s;
+}
+
+.card:hover {
+  border-color: var(--neon);
+  transform: translateY(-4px);
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 17px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.repair {
+  background: linear-gradient(140deg, #081522, #050810);
+  border-top: 1px solid #12334b;
+  border-bottom: 1px solid #12334b;
+}
+
+.device {
+  cursor: pointer;
+  text-align: center;
+}
+
+.device input {
+  display: none;
+}
+
+.device.selected {
+  border-color: var(--neon);
+  box-shadow: 0 0 18px #00aaff33;
+  background: #10263a;
+}
+
+.device .card-icon {
+  font-size: 42px;
+}
+
+.repair-action {
+  margin-top: 25px;
+  text-align: center;
+}
+
+#repairMessage {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.about {
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 750px;
+}
+
+.contact-box {
+  background: var(--card);
+  border: 1px solid #18334b;
+  padding: 28px;
+  border-radius: 14px;
+}
+
+footer {
+  border-top: 1px solid #18334b;
+  padding: 25px 7%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #20c968;
+  color: white;
+  padding: 15px 19px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  z-index: 20;
+  box-shadow: 0 0 20px #20c96855;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+  }
+  nav {
+    justify-content: center;
+  }
+  .hero {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">ST</div>
+    SMARTTECH
+  </div>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#conserto">Consertar dispositivo</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="tag">ASSISTÊNCIA TÉCNICA</div>
+    <h1>Seu dispositivo em <span>boas mãos.</span></h1>
+    <p>
+      Soluções tecnológicas, suporte e assistência técnica.
+      Conte com a SmartTech para cuidar dos seus dispositivos.
+    </p>
+
+    <div class="buttons">
+      <a href="#conserto" class="btn">Consertar dispositivo</a>
+      <a href="#servicos" class="btn btn-outline">Nossos serviços</a>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <h2 class="section-title">Nossos <span>serviços</span></h2>
+  <p class="section-description">
+    Conheça algumas das soluções oferecidas pela SmartTech.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <h3>Celulares</h3>
+      <p>Diagnóstico, manutenção e suporte para dispositivos móveis.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <h3>Notebooks</h3>
+      <p>Suporte, manutenção e configuração de notebooks.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🖥️</div>
+      <h3>Computadores</h3>
+      <p>Configuração, manutenção e suporte técnico.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎮</div>
+      <h3>Consoles</h3>
+      <p>Diagnóstico e suporte para consoles de videogame.</p>
+    </div>
+  </div>
+</section>
+
+<section class="repair" id="conserto">
+  <h2 class="section-title">Consertar <span>dispositivo</span></h2>
+  <p class="section-description">
+    Escolha o dispositivo para iniciar seu atendimento pelo WhatsApp.
+  </p>
+
+  <div class="grid" id="deviceGrid">
+    <label class="card device">
+      <input type="radio" name="device" value="Notebook">
+      <div class="card-icon">💻</div>
+      <h3>Notebook</h3>
+      <p>Solicitar atendimento para notebook.</p>
+    </label>
+
+    <label class="card device">
+      <input type="radio" name="device" value="Celular">
+      <div class="card-icon">📱</div>
+      <h3>Celular</h3>
+      <p>Solicitar atendimento para celular.</p>
+    </label>
+
+    <label class="card device">
+      <input type="radio" name="device" value="Console">
+      <div class="card-icon">🎮</div>
+      <h3>Console</h3>
+      <p>Solicitar atendimento para console.</p>
+    </label>
+
+    <label class="card device">
+      <input type="radio" name="device" value="Computador">
+      <div class="card-icon">🖥️</div>
+      <h3>Computador</h3>
+      <p>Solicitar atendimento para computador.</p>
+    </label>
+  </div>
+
+  <div class="repair-action">
+    <p id="repairMessage">Selecione um dispositivo para continuar.</p>
+    <button class="btn" onclick="sendRepair()">Mandar mensagem pelo WhatsApp</button>
+  </div>
+</section>
+
+<section id="sobre">
+  <h2 class="section-title">Sobre a <span>SmartTech</span></h2>
+  <p class="about">
+    A SmartTech é um projeto de assistência técnica dedicado a oferecer
+    soluções para celulares, notebooks, computadores e consoles.
+    Nosso objetivo é oferecer tecnologia com confiança e atendimento
+    de qualidade.
+  </p>
+</section>
+
+<section id="contato">
+  <h2 class="section-title">Entre em <span>contato</span></h2>
+
+  <div class="contact-box">
+    <h3>Precisa de ajuda?</h3>
+    <p class="section-description">
+      Fale diretamente com a SmartTech pelo WhatsApp.
+    </p>
+    <a class="btn" href="https://wa.me/5538999009888" target="_blank">
+      Abrir WhatsApp
+    </a>
+    <p style="margin-top:18px;color:#a5b4c8">
+      WhatsApp: (38) 99900-9888
+    </p>
+    <p style="margin-top:8px;color:#a5b4c8">
+      Instagram: em breve
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> SmartTech — Tecnologia com confiança!
+</footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/5538999009888"
+   target="_blank">WhatsApp</a>
+
+<script>
+const phone = "5538999009888";
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const devices = document.querySelectorAll(".device");
+
+devices.forEach(device => {
+  device.addEventListener("click", () => {
+    devices.forEach(item => item.classList.remove("selected"));
+    device.classList.add("selected");
+
+    const selected = device.querySelector("input").value;
+
+    document.getElementById("repairMessage").textContent =
+      "Dispositivo selecionado: " + selected;
+  });
+});
+
+function sendRepair() {
+  const selected = document.querySelector(
+    'input[name="device"]:checked'
+  );
+
+  if (!selected) {
+    alert("Escolha um dispositivo primeiro!");
+    return;
+  }
+
+  const device = selected.value;
+
+  const messages = {
+    "Notebook":
+      "Olá! Vim pelo site da SmartTech e gostaria de solicitar atendimento para meu notebook. Como funciona?",
+    "Celular":
+      "Olá! Vim pelo site da SmartTech e gostaria de solicitar atendimento para meu celular. Como funciona?",
+    "Console":
+      "Olá! Vim pelo site da SmartTech e gostaria de solicitar atendimento para meu console. Como funciona?",
+    "Computador":
+      "Olá! Vim pelo site da SmartTech e gostaria de solicitar atendimento para meu computador. Como funciona?"
+  };
+
+  const url = "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(messages[device]);
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
