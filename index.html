@@ -17,8 +17,6 @@
       --text: #f4f8ff;
       --muted: #a7b5c9;
       --border: rgba(0, 174, 255, .25);
-      --green: #19c783;
-      --red: #ff5268;
     }
 
     * {
@@ -27,9 +25,7 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: Arial, Helvetica, sans-serif;
@@ -43,13 +39,8 @@
       text-decoration: none;
     }
 
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
 
     .container {
       width: min(1120px, 92%);
@@ -89,9 +80,7 @@
       border-radius: 10px;
     }
 
-    .brand span {
-      color: var(--cyan);
-    }
+    .brand span { color: var(--cyan); }
 
     nav {
       display: flex;
@@ -105,9 +94,7 @@
       font-size: 14px;
     }
 
-    nav a:hover {
-      color: var(--cyan);
-    }
+    nav a:hover { color: var(--cyan); }
 
     .hero {
       padding: 85px 0;
@@ -119,9 +106,7 @@
         linear-gradient(120deg, #050912, #091629);
     }
 
-    .hero-content {
-      max-width: 720px;
-    }
+    .hero-content { max-width: 720px; }
 
     .tag {
       display: inline-block;
@@ -140,9 +125,7 @@
       margin-bottom: 20px;
     }
 
-    h1 span, .blue {
-      color: var(--cyan);
-    }
+    h1 span, .blue { color: var(--cyan); }
 
     .hero p {
       max-width: 610px;
@@ -179,13 +162,9 @@
       color: var(--cyan);
     }
 
-    .btn-outline:hover {
-      background: rgba(0, 174, 255, .1);
-    }
+    .btn-outline:hover { background: rgba(0, 174, 255, .1); }
 
-    section {
-      padding: 65px 0;
-    }
+    section { padding: 65px 0; }
 
     .section-title {
       text-align: center;
@@ -197,9 +176,7 @@
       margin-bottom: 8px;
     }
 
-    .section-title p {
-      color: var(--muted);
-    }
+    .section-title p { color: var(--muted); }
 
     .grid {
       display: grid;
@@ -225,9 +202,7 @@
       margin-bottom: 12px;
     }
 
-    .card h3 {
-      margin-bottom: 8px;
-    }
+    .card h3 { margin-bottom: 8px; }
 
     .card p {
       color: var(--muted);
@@ -287,13 +262,8 @@
       gap: 15px;
     }
 
-    .field {
-      margin-bottom: 15px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
+    .field { margin-bottom: 15px; }
+    .field.full { grid-column: 1 / -1; }
 
     label {
       display: block;
@@ -321,9 +291,7 @@
       min-height: 110px;
     }
 
-    select option {
-      background: #07101e;
-    }
+    select option { background: #07101e; }
 
     .form-message {
       color: var(--muted);
@@ -374,31 +342,40 @@
 
     .legal-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
+      max-width: 850px;
+      margin: auto;
     }
 
     .legal-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 24px;
+      padding: 28px;
+      text-align: center;
+      transition: .2s;
+    }
+
+    .legal-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .legal-icon {
+      font-size: 35px;
+      margin-bottom: 12px;
     }
 
     .legal-card h3 {
       color: var(--cyan);
-      margin-bottom: 14px;
-    }
-
-    .legal-card h4 {
-      margin: 16px 0 5px;
-      color: #d7e7fa;
+      margin-bottom: 8px;
     }
 
     .legal-card p {
       color: var(--muted);
       font-size: 14px;
-      margin-bottom: 8px;
+      margin-bottom: 18px;
     }
 
     footer {
@@ -412,114 +389,6 @@
     footer a {
       color: var(--cyan);
       margin: 0 7px;
-    }
-
-    .admin-area {
-      display: none;
-      background: #07101e;
-      border-top: 1px solid var(--border);
-    }
-
-    .admin-area.visible {
-      display: block;
-    }
-
-    .admin-login {
-      max-width: 500px;
-      margin: auto;
-      text-align: center;
-      background: var(--panel);
-      padding: 28px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-
-    .admin-login p {
-      color: var(--muted);
-      margin: 10px 0 20px;
-    }
-
-    .admin-panels {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 25px;
-    }
-
-    .admin-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 22px;
-      min-width: 0;
-    }
-
-    .admin-panel h3 {
-      margin-bottom: 15px;
-      color: var(--cyan);
-    }
-
-    .ticket {
-      background: #07101e;
-      border: 1px solid #233a57;
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-      overflow-wrap: anywhere;
-    }
-
-    .ticket p {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 5px 0;
-    }
-
-    .ticket select {
-      margin-top: 8px;
-    }
-
-    .ticket-date {
-      font-size: 12px !important;
-    }
-
-    .admin-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 15px;
-    }
-
-    .small-btn {
-      border: 1px solid var(--border);
-      color: var(--cyan);
-      background: transparent;
-      border-radius: 7px;
-      padding: 8px 12px;
-    }
-
-    .small-btn:hover {
-      background: rgba(0, 174, 255, .1);
-    }
-
-    .danger {
-      color: var(--red);
-      border-color: rgba(255, 82, 104, .4);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .status {
-      display: inline-block;
-      font-size: 12px;
-      border-radius: 20px;
-      padding: 3px 9px;
-      background: #17314d;
-      color: var(--cyan);
-      margin-top: 5px;
     }
 
     #toast {
@@ -539,17 +408,9 @@
     }
 
     @media(max-width: 800px) {
-      .grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about, .admin-panels, .legal-grid {
-        grid-template-columns: 1fr;
-      }
-
-      nav {
-        gap: 12px;
-      }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .about, .legal-grid { grid-template-columns: 1fr; }
+      nav { gap: 12px; }
     }
 
     @media(max-width: 560px) {
@@ -564,30 +425,21 @@
         padding-bottom: 8px;
       }
 
-      nav a {
-        font-size: 12px;
-      }
+      nav a { font-size: 12px; }
 
       .brand img {
         width: 48px;
         height: 48px;
       }
 
-      .hero {
-        padding: 60px 0;
-      }
+      .hero { padding: 60px 0; }
 
       .grid, .contact-grid, .form-grid {
         grid-template-columns: 1fr;
       }
 
-      .field.full {
-        grid-column: auto;
-      }
-
-      .repair-box {
-        padding: 18px;
-      }
+      .field.full { grid-column: auto; }
+      .repair-box { padding: 18px; }
     }
   </style>
 </head>
@@ -610,7 +462,7 @@
       <a href="#sobre">Sobre</a>
       <a href="#conserto">Consertar dispositivo</a>
       <a href="#contato">Contato</a>
-      <a href="#acesso">Área administrativa</a>
+      <a href="#informacoes-legais">Informações legais</a>
     </nav>
   </div>
 </header>
@@ -646,10 +498,8 @@
       </div>
 
       <div class="announcement" id="announcementBox">
-        <h3 id="announcementTitle">Novidades SmartTech</h3>
-        <p id="announcementText">
-          Entre em contato e conheça nossos serviços!
-        </p>
+        <h3>Novidades SmartTech</h3>
+        <p>Entre em contato e conheça nossos serviços!</p>
       </div>
 
       <div class="grid" id="servicesList">
@@ -697,7 +547,7 @@
       <div>
         <span class="tag">SOBRE A SMARTTECH</span>
         <h2>SmartTech: tecnologia com confiança.</h2>
-        <p id="aboutText">
+        <p>
           Nosso objetivo é oferecer um atendimento claro e cuidadoso,
           explicando cada etapa e buscando a melhor solução para cada equipamento.
         </p>
@@ -723,14 +573,14 @@
           <div class="form-grid">
             <div class="field">
               <label for="customerName">Seu nome</label>
-              <input id="customerName" type="text" maxlength="70" required
-                placeholder="Digite seu nome">
+              <input id="customerName" type="text" maxlength="70"
+                required placeholder="Digite seu nome">
             </div>
 
             <div class="field">
               <label for="customerPhone">Seu telefone</label>
-              <input id="customerPhone" type="tel" maxlength="20" required
-                placeholder="(DDD) 99999-9999">
+              <input id="customerPhone" type="tel" maxlength="20"
+                required placeholder="(DDD) 99999-9999">
             </div>
 
             <div class="field full">
@@ -756,9 +606,9 @@
             <input id="termsAccepted" type="checkbox" required>
             <span>
               Li e aceito os
-              <a href="#termos" target="_blank">Termos de Uso</a>
+              <a href="termos.html">Termos de Uso</a>
               e a
-              <a href="#privacidade" target="_blank">Política de Privacidade</a>.
+              <a href="privacidade.html">Política de Privacidade</a>.
             </span>
           </label>
 
@@ -784,7 +634,8 @@
       <div class="contact-grid">
         <div class="contact-card">
           <div class="card-icon" aria-label="WhatsApp">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="34" height="34" role="img">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+              width="34" height="34" role="img">
               <path fill="#25D366" d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.27-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.18-1.24-6.17-3.5-8.42ZM12.08 21.8h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.72.98.99-3.63-.24-.37a9.86 9.86 0 1 1 8.36 4.6Zm5.42-7.39c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
             </svg>
           </div>
@@ -804,7 +655,8 @@
 
         <div class="contact-card">
           <div class="card-icon" aria-label="Instagram">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="34" height="34" role="img">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+              width="34" height="34" role="img">
               <defs>
                 <linearGradient id="instagramGradient" x1="0%" y1="100%" x2="100%" y2="0%">
                   <stop offset="0%" stop-color="#feda75"/>
@@ -814,8 +666,10 @@
                   <stop offset="100%" stop-color="#4f5bd5"/>
                 </linearGradient>
               </defs>
-              <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#instagramGradient)" stroke-width="2.2"/>
-              <circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#instagramGradient)" stroke-width="2.2"/>
+              <rect x="3" y="3" width="18" height="18" rx="5"
+                fill="none" stroke="url(#instagramGradient)" stroke-width="2.2"/>
+              <circle cx="12" cy="12" r="4.2"
+                fill="none" stroke="url(#instagramGradient)" stroke-width="2.2"/>
               <circle cx="17.6" cy="6.7" r="1.2" fill="#d62976"/>
             </svg>
           </div>
@@ -826,217 +680,49 @@
     </div>
   </section>
 
-  <!-- TERMOS DE USO E POLÍTICA DE PRIVACIDADE -->
-  <section id="termos">
+  <section id="informacoes-legais">
     <div class="container">
       <div class="section-title">
-        <h2>Termos de Uso</h2>
-        <p>Condições para utilização dos serviços e do site SmartTech.</p>
+        <h2>Informações legais</h2>
+        <p>Consulte os documentos e conheça nossas condições de atendimento.</p>
       </div>
 
-      <div class="legal-card">
-        <h3>Termos de Uso — SmartTech</h3>
+      <div class="legal-grid">
+        <article class="legal-card">
+          <div class="legal-icon">📄</div>
+          <h3>Termos de Uso</h3>
+          <p>
+            Consulte as condições de utilização do site e
+            as regras para solicitar atendimento.
+          </p>
+          <a class="btn btn-outline" href="termos.html">
+            Ler Termos de Uso
+          </a>
+        </article>
 
-        <h4>1. Aceitação dos termos</h4>
-        <p>
-          Ao utilizar este site ou enviar uma solicitação de atendimento,
-          você declara que leu e compreendeu estes Termos de Uso.
-        </p>
-
-        <h4>2. Solicitações de atendimento</h4>
-        <p>
-          ontato, não uma confirmação de orçamento ou garantia de reparo.
-
-        </p>
-
-        <h4>3. Análise e orçamento</h4>
-        <p>
-          O equipamento poderá precisar de avaliação antes da definição
-          do serviço. Nenhum reparo deverá ser realizado sem a aprovação
-          prévia do orçamento pelo cliente.
-        </p>
-
-        <h4>4. Informações fornecidas</h4>
-        <p>
-          O cliente é responsável por fornecer informações corretas e
-          completas sobre o equipamento e o problema apresentado.
-        </p>
-
-        <h4>5. Limitação do atendimento</h4>
-        <p>
-          O envio de uma solicitação não garante disponibilidade imediata
-          do serviço, prazo específico ou resultado antes da avaliação técnica.
-        </p>
-
-        <h4>6. Contato</h4>
-        <p>
-          Para dúvidas sobre estes termos, entre em contato pelo e-mail
-          romuloyanramos@gmail.com ou pelo WhatsApp (38) 99900-9888.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="privacidade">
-    <div class="container">
-      <div class="section-title">
-        <h2>Política de Privacidade</h2>
-        <p>Saiba como as informações enviadas pelo site são utilizadas.</p>
-      </div>
-
-      <div class="legal-card">
-        <h3>Política de Privacidade — SmartTech</h3>
-
-        <h4>1. Dados coletados</h4>
-        <p>
-          Quando você solicita atendimento, podemos coletar seu nome,
-          telefone, tipo de dispositivo e descrição do problema.
-        </p>
-
-        <h4>2. Finalidade da coleta</h4>
-        <p>
-          Os dados são utilizados para registrar solicitações, organizar
-          atendimentos, entrar em contato com o cliente e acompanhar
-          o andamento do serviço.
-        </p>
-
-        <h4>3. Armazenamento</h4>
-        <p>
-          As solicitações podem ser armazenadas no banco de dados
-          utilizado pelo site, por meio do serviço Firebase.
-        </p>
-
-        <h4>4. Compartilhamento</h4>
-        <p>
-          Os dados não são comercializados. Eles podem ser processados
-          pelos serviços tecnológicos necessários ao funcionamento
-          do site e ao atendimento solicitado.
-        </p>
-
-        <h4>5. Segurança</h4>
-        <p>
-          São utilizadas medidas técnicas para proteger as informações.
-          Apesar disso, nenhum sistema conectado à internet pode garantir
-          segurança absoluta.
-        </p>
-
-        <h4>6. Direitos do titular</h4>
-        <p>
-          Você pode solicitar informações, correção ou exclusão dos dados
-          pessoais, quando aplicável, entrando em contato pelo e-mail
-          romuloyanramos@gmail.com.
-        </p>
-
-        <h4>7. Alterações nesta política</h4>
-        <p>
-          Esta política poderá ser atualizada para refletir mudanças
-          no funcionamento do site ou nas práticas de privacidade.
-        </p>
-
-        <h4>8. Contato</h4>
-        <p>
-          Para dúvidas ou solicitações relacionadas à privacidade,
-          entre em contato pelo e-mail romuloyanramos@gmail.com.
-        </p>
+        <article class="legal-card">
+          <div class="legal-icon">🔒</div>
+          <h3>Política de Privacidade</h3>
+          <p>
+            Saiba quais informações são coletadas,
+            como são utilizadas e como solicitar seus direitos.
+          </p>
+          <a class="btn btn-outline" href="privacidade.html">
+            Ler Política de Privacidade
+          </a>
+        </article>
       </div>
     </div>
   </section>
 </main>
-
-<section class="admin-area" id="acesso">
-  <div class="container">
-    <div class="section-title">
-      <h2>Área administrativa</h2>
-      <p>Acesso reservado à administração da SmartTech.</p>
-    </div>
-
-    <div class="admin-login" id="loginBox">
-      <h3>Entrar com Google</h3>
-      <p>Use a conta Google autorizada para acessar os painéis.</p>
-      <button class="btn" id="googleLogin" type="button">
-        Entrar com Google
-      </button>
-      <p id="loginMessage" class="form-message"></p>
-    </div>
-
-    <div id="adminDashboard" class="hidden">
-      <div class="admin-actions">
-        <p>Conectado: <strong id="adminEmail"></strong></p>
-        <button class="small-btn danger" id="logoutButton" type="button">
-          Sair
-        </button>
-      </div>
-
-      <div class="admin-panels">
-
-        <!-- PAINEL DE ATENDIMENTO -->
-        <div class="admin-panel">
-          <h3>📋 Painel de atendimento</h3>
-          <p class="form-message">
-            Aqui aparecem as solicitações enviadas pelos clientes.
-          </p>
-
-          <div class="admin-actions">
-            <strong>Solicitações recebidas</strong>
-            <button class="small-btn" id="refreshTickets" type="button">
-              Atualizar
-            </button>
-          </div>
-
-          <div id="ticketsList">
-            Carregando solicitações...
-          </div>
-        </div>
-
-        <!-- PAINEL ADMINISTRATIVO -->
-        <div class="admin-panel">
-          <h3>⚙️ Painel administrativo</h3>
-          <p class="form-message">
-            Edite os anúncios e os serviços exibidos no site.
-          </p>
-
-          <form id="contentForm">
-            <div class="field">
-              <label for="announcementTitleInput">Título do anúncio</label>
-              <input id="announcementTitleInput" maxlength="80"
-                placeholder="Ex.: Novidade SmartTech">
-            </div>
-
-            <div class="field">
-              <label for="announcementTextInput">Texto do anúncio</label>
-              <textarea id="announcementTextInput" maxlength="500"
-                placeholder="Digite o anúncio que aparecerá no site"></textarea>
-            </div>
-
-            <div class="field">
-              <label for="aboutTextInput">Texto da seção Sobre</label>
-              <textarea id="aboutTextInput" maxlength="1000"></textarea>
-            </div>
-
-            <div class="field">
-              <label for="servicesInput">
-                Serviços (um por linha: nome | descrição)
-              </label>
-              <textarea id="servicesInput" rows="8"></textarea>
-            </div>
-
-            <button class="btn" type="submit">Salvar alterações</button>
-            <p id="contentMessage" class="form-message"></p>
-          </form>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="container">
     © 2026 SmartTech Assistência Técnica.
     Tecnologia com confiança.
     <br>
-    <a href="#termos">Termos de Uso</a> |
-    <a href="#privacidade">Política de Privacidade</a>
+    <a href="termos.html">Termos de Uso</a> |
+    <a href="privacidade.html">Política de Privacidade</a>
   </div>
 </footer>
 
@@ -1047,28 +733,12 @@
     from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
   import {
-    getAuth,
-    GoogleAuthProvider,
-    signInWithPopup,
-    onAuthStateChanged,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-  import {
     getFirestore,
     collection,
     addDoc,
-    getDocs,
-    doc,
-    getDoc,
-    setDoc,
-    updateDoc,
-    serverTimestamp,
-    query,
-    orderBy
+    serverTimestamp
   } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-  // CONFIGURAÇÃO DO FIREBASE
   const firebaseConfig = {
     apiKey: "AIzaSyBYrYZXhGNUH37y6AhHnbAAa0AH9Ec4rME",
     authDomain: "smarttech-site.firebaseapp.com",
@@ -1079,94 +749,23 @@
     measurementId: "G-LX7DRVNFNK"
   };
 
-  const ADMIN_EMAIL = "romuloyanramos@gmail.com";
   const WHATSAPP_NUMBER = "5538999009888";
 
   const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
   const db = getFirestore(app);
-  const provider = new GoogleAuthProvider();
 
   const $ = (id) => document.getElementById(id);
-
-  let currentUser = null;
-
-  const defaultServices = [
-    { name: "Celulares", description: "Diagnóstico, configurações, manutenção e suporte para smartphones." },
-    { name: "Notebooks", description: "Verificação de problemas, otimização, instalação e suporte técnico." },
-    { name: "Computadores", description: "Manutenção, organização do sistema, programas e configurações." },
-    { name: "Consoles", description: "Orientação, diagnóstico e suporte para videogames." },
-    { name: "Instalações", description: "Instalação e configuração de programas e sistemas." },
-    { name: "Suporte técnico", description: "Ajuda com dúvidas, ajustes e dificuldades do dia a dia." }
-  ];
 
   function showToast(message) {
     const toast = $("toast");
     toast.textContent = message;
     toast.style.display = "block";
+
     setTimeout(() => {
       toast.style.display = "none";
     }, 3500);
   }
 
-  function iconForService(name) {
-    const value = name.toLowerCase();
-    if (value.includes("celular")) return "📱";
-    if (value.includes("notebook")) return "💻";
-    if (value.includes("computador")) return "🖥️";
-    if (value.includes("console") || value.includes("game")) return "🎮";
-    if (value.includes("instala")) return "⚙️";
-    return "🔧";
-  }
-
-  function renderServices(services) {
-    const list = $("servicesList");
-    list.replaceChildren();
-
-    services.forEach((service) => {
-      const article = document.createElement("article");
-      article.className = "card";
-
-      const icon = document.createElement("div");
-      icon.className = "card-icon";
-      icon.textContent = iconForService(service.name);
-
-      const title = document.createElement("h3");
-      title.textContent = service.name;
-
-      const description = document.createElement("p");
-      description.textContent = service.description;
-
-      article.append(icon, title, description);
-      list.appendChild(article);
-    });
-  }
-
-  async function loadSiteContent() {
-    try {
-      const snapshot = await getDoc(doc(db, "siteContent", "main"));
-      if (!snapshot.exists()) return;
-
-      const data = snapshot.data();
-
-      $("announcementTitle").textContent =
-        data.announcementTitle || "Novidades SmartTech";
-
-      $("announcementText").textContent =
-        data.announcementText || "Entre em contato e conheça nossos serviços!";
-
-      $("aboutText").textContent =
-        data.aboutText || "Tecnologia com confiança.";
-
-      if (Array.isArray(data.services) && data.services.length) {
-        renderServices(data.services);
-      }
-    } catch (error) {
-      console.error("Erro ao carregar conteúdo:", error);
-    }
-  }
-
-  // FORMULÁRIO DE SOLICITAÇÃO
   $("repairForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -1180,6 +779,7 @@
       return;
     }
 
+    
     if (name.length < 2 || description.length < 5) {
       showToast("Confira o nome e a descrição do problema.");
       return;
@@ -1231,265 +831,19 @@
 
     } catch (error) {
       console.error(error);
+
       if (whatsappWindow) whatsappWindow.close();
 
       message.textContent =
         "Não foi possível registrar. Verifique sua conexão e tente novamente.";
 
       showToast("Erro ao enviar solicitação.");
+
     } finally {
       button.disabled = false;
       button.textContent = "Enviar solicitação pelo WhatsApp";
     }
   });
-
-  // LOGIN GOOGLE
-  $("googleLogin").addEventListener("click", async () => {
-    $("loginMessage").textContent = "Abrindo login do Google...";
-
-    try {
-      await signInWithPopup(auth, provider);
-    } catch (error) {
-      console.error(error);
-      $("loginMessage").textContent =
-        "Não foi possível entrar. Tente novamente.";
-    }
-  });
-
-  // OBSERVA O LOGIN E CONFERE A CONTA AUTORIZADA
-  onAuthStateChanged(auth, async (user) => {
-    currentUser = user;
-
-    if (user && user.email === ADMIN_EMAIL && user.emailVerified) {
-      $("loginBox").classList.add("hidden");
-      $("adminDashboard").classList.remove("hidden");
-      $("adminEmail").textContent = user.email;
-
-      await loadAdminContent();
-      await loadTickets();
-    } else {
-      $("loginBox").classList.remove("hidden");
-      $("adminDashboard").classList.add("hidden");
-
-      if (user) {
-        await signOut(auth);
-        $("loginMessage").textContent =
-          "Esta conta não tem autorização para acessar a administração.";
-      }
-    }
-  });
-
-  $("logoutButton").addEventListener("click", async () => {
-    await signOut(auth);
-    showToast("Você saiu da área administrativa.");
-  });
-
-  // PAINEL DE ATENDIMENTO
-  async function loadTickets() {
-    if (!currentUser || currentUser.email !== ADMIN_EMAIL) return;
-
-    const list = $("ticketsList");
-    list.textContent = "Carregando solicitações...";
-
-    try {
-      const ticketsQuery = query(
-        collection(db, "tickets"),
-        orderBy("createdAt", "desc")
-      );
-
-      const snapshot = await getDocs(ticketsQuery);
-
-      if (snapshot.empty) {
-        list.textContent = "Nenhuma solicitação recebida ainda.";
-        return;
-      }
-
-      list.replaceChildren();
-
-      snapshot.forEach((ticketDoc) => {
-        const ticket = ticketDoc.data();
-
-        const card = document.createElement("div");
-        card.className = "ticket";
-
-        const title = document.createElement("strong");
-        title.textContent = ticket.name || "Cliente";
-
-        const status = document.createElement("span");
-        status.className = "status";
-        status.textContent = ticket.status || "Pendente";
-
-        const phone = document.createElement("p");
-        phone.textContent = "Telefone: " + (ticket.phone || "Não informado");
-
-        const device = document.createElement("p");
-        device.textContent = "Dispositivo: " + (ticket.device || "Não informado");
-
-        const description = document.createElement("p");
-        description.textContent = "Problema: " + (ticket.description || "");
-
-        const date = document.createElement("p");
-        date.className = "ticket-date";
-
-        if (ticket.createdAt?.toDate) {
-          date.textContent =
-            "Recebido em: " + ticket.createdAt.toDate().toLocaleString("pt-BR");
-        } else {
-          date.textContent = "Data de recebimento indisponível";
-        }
-
-        const select = document.createElement("select");
-
-        ["Pendente", "Em andamento", "Aguardando cliente", "Concluído"]
-          .forEach((optionText) => {
-            const option = document.createElement("option");
-            option.value = optionText;
-            option.textContent = optionText;
-            option.selected = ticket.status === optionText;
-            select.appendChild(option);
-          });
-
-        select.addEventListener("change", async () => {
-          try {
-            await updateDoc(doc(db, "tickets", ticketDoc.id), {
-              status: select.value
-            });
-            status.textContent = select.value;
-            showToast("Status atualizado!");
-          } catch (error) {
-            console.error(error);
-            showToast("Não foi possível atualizar o status.");
-          }
-        });
-
-        card.append(
-          title,
-          document.createElement("br"),
-          status,
-          phone,
-          device,
-          description,
-          date,
-          select
-        );
-
-        list.appendChild(card);
-      });
-
-    } catch (error) {
-      console.error(error);
-      list.textContent =
-        "Erro ao carregar solicitações. Confira as regras do Firestore.";
-    }
-  }
-
-  $("refreshTickets").addEventListener("click", loadTickets);
-
-  // PAINEL ADMINISTRATIVO: CARREGAR CAMPOS
-  async function loadAdminContent() {
-    if (!currentUser || currentUser.email !== ADMIN_EMAIL) return;
-
-    try {
-      const snapshot = await getDoc(doc(db, "siteContent", "main"));
-      const data = snapshot.exists() ? snapshot.data() : {};
-
-      $("announcementTitleInput").value =
-        data.announcementTitle || "Novidades SmartTech";
-
-      $("announcementTextInput").value =
-        data.announcementText || "Entre em contato e conheça nossos serviços!";
-
-      $("aboutTextInput").value =
-        data.aboutText ||
-        "Nosso objetivo é oferecer um atendimento claro e cuidadoso, explicando cada etapa e buscando a melhor solução para cada equipamento.";
-
-      const services = Array.isArray(data.services)
-        ? data.services
-        : defaultServices;
-
-      $("servicesInput").value = services
-        .map(service => `${service.name} | ${service.description}`)
-        .join("\n");
-
-    } catch (error) {
-      console.error(error);
-      $("contentMessage").textContent =
-        "Não foi possível carregar as informações.";
-    }
-  }
-
-  // PAINEL ADMINISTRATIVO: SALVAR ALTERAÇÕES
-  $("contentForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    if (!currentUser || currentUser.email !== ADMIN_EMAIL) {
-      showToast("Acesso não autorizado.");
-      return;
-    }
-
-    const announcementTitle =
-      $("announcementTitleInput").value.trim();
-
-    const announcementText =
-      $("announcementTextInput").value.trim();
-
-    const aboutText =
-      $("aboutTextInput").value.trim();
-
-    const servicesText =
-      $("servicesInput").value.trim();
-
-    const services = servicesText
-      .split("\n")
-      .map(line => {
-        const parts = line.split("|");
-        return {
-          name: (parts[0] || "").trim(),
-          description: parts.slice(1).join("|").trim()
-        };
-      })
-      .filter(service => service.name && service.description);
-
-    if (!services.length) {
-      $("contentMessage").textContent =
-        "Adicione pelo menos um serviço com nome e descrição.";
-      return;
-    }
-
-    $("contentMessage").textContent = "Salvando...";
-
-    try {
-      await setDoc(doc(db, "siteContent", "main"), {
-        announcementTitle,
-        announcementText,
-        aboutText,
-        services,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-
-      $("announcementTitle").textContent =
-        announcementTitle || "Novidades SmartTech";
-
-      $("announcementText").textContent =
-        announcementText || "Entre em contato e conheça nossos serviços!";
-
-      $("aboutText").textContent = aboutText;
-      renderServices(services);
-
-      $("contentMessage").textContent =
-        "Alterações salvas com sucesso!";
-
-      showToast("Site atualizado!");
-
-    } catch (error) {
-      console.error(error);
-      $("contentMessage").textContent =
-        "Erro ao salvar. Confira as regras do Firestore.";
-      showToast("Não foi possível salvar.");
-    }
-  });
-
-  loadSiteContent();
 </script>
 
 </body>
