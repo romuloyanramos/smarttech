@@ -223,9 +223,7 @@
       margin-bottom: 6px;
     }
 
-    /* CÓDIGOS PROMOCIONAIS */
-
-    .promo-section {
+    .drive-section {
       margin-top: 38px;
       padding: 28px;
       background: linear-gradient(135deg, #071a32, #0b1424);
@@ -233,114 +231,58 @@
       border-radius: 15px;
     }
 
-    .promo-heading {
+    .drive-heading {
       text-align: center;
       margin-bottom: 22px;
     }
 
-    .promo-heading .promo-icon {
+    .drive-heading .drive-icon {
       font-size: 38px;
       margin-bottom: 8px;
     }
 
-    .promo-heading h3 {
+    .drive-heading h3 {
       color: var(--cyan);
       font-size: 25px;
       margin-bottom: 6px;
     }
 
-    .promo-heading p {
+    .drive-heading p {
       color: var(--muted);
       font-size: 14px;
     }
 
-    .promo-form {
-      display: flex;
-      gap: 10px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .promo-form input {
-      flex: 1;
-      min-width: 0;
-      text-transform: uppercase;
-    }
-
-    .promo-form button {
-      white-space: nowrap;
-    }
-
-    .promo-result {
-      display: none;
-      max-width: 600px;
-      margin: 20px auto 0;
-      padding: 18px;
-      background: #07101e;
-      border: 1px solid var(--cyan);
-      border-radius: 10px;
-      text-align: center;
-    }
-
-    .promo-result.success {
-      display: block;
-      border-color: #00c878;
-    }
-
-    .promo-result.error {
-      display: block;
-      border-color: #ff6262;
-    }
-
-    .promo-result h4 {
-      margin-bottom: 6px;
-      font-size: 17px;
-    }
-
-    .promo-result.success h4 {
-      color: #00e69a;
-    }
-
-    .promo-result.error h4 {
-      color: #ff7777;
-    }
-
-    .promo-result p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .promo-codes {
+    .drive-options {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-top: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
     }
 
-    .promo-code-item {
-      background: rgba(7, 16, 30, .8);
+    .drive-option {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 13px 8px;
+      border-radius: 12px;
+      padding: 20px;
       text-align: center;
     }
 
-    .promo-code-item strong {
-      display: block;
+    .drive-option h4 {
       color: var(--cyan);
-      font-size: 13px;
-      overflow-wrap: anywhere;
-      margin-bottom: 5px;
+      font-size: 22px;
+      margin-bottom: 6px;
     }
 
-    .promo-code-item span {
-      display: block;
+    .drive-option p {
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 13px;
+      margin-bottom: 15px;
     }
 
-    .promo-note {
+    .drive-option .btn {
+      width: 100%;
+    }
+
+    .drive-note {
       color: var(--muted);
       text-align: center;
       font-size: 12px;
@@ -445,6 +387,26 @@
       text-decoration: underline;
     }
 
+    .promo-field {
+      margin: 20px 0;
+      padding: 18px;
+      background: #071a32;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .promo-field h3 {
+      color: var(--cyan);
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .promo-field p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -531,14 +493,16 @@
       text-align: center;
     }
 
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     @media(max-width: 800px) {
       .grid { grid-template-columns: repeat(2, 1fr); }
       .about, .legal-grid { grid-template-columns: 1fr; }
       nav { gap: 12px; }
-
-      .promo-codes {
-        grid-template-columns: repeat(3, 1fr);
-      }
     }
 
     @media(max-width: 560px) {
@@ -562,26 +526,15 @@
 
       .hero { padding: 60px 0; }
 
-      .grid, .contact-grid, .form-grid {
+      .grid, .contact-grid, .form-grid,
+      .drive-options {
         grid-template-columns: 1fr;
       }
 
       .field.full { grid-column: auto; }
       .repair-box { padding: 18px; }
 
-      .promo-section { padding: 20px 14px; }
-
-      .promo-form {
-        flex-direction: column;
-      }
-
-      .promo-form button {
-        width: 100%;
-      }
-
-      .promo-codes {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .drive-section { padding: 20px 14px; }
     }
   </style>
 </head>
@@ -680,72 +633,52 @@
           <h3>Suporte técnico</h3>
           <p>Ajuda com dúvidas, ajustes e dificuldades do dia a dia.</p>
         </article>
+
+        <article class="card">
+          <div class="card-icon">💾</div>
+          <h3>Pen drives</h3>
+          <p>Opções de 8 GB, 16 GB e 32 GB. Escolha a capacidade e solicite sua compra.</p>
+          <a class="btn btn-outline" href="#pen-drives" style="margin-top:15px;">
+            Ver pen drives
+          </a>
+        </article>
       </div>
 
-      <!-- RESGATE DE CÓDIGOS PROMOCIONAIS -->
-
-      <div class="promo-section" id="codigos-promocionais">
-        <div class="promo-heading">
-          <div class="promo-icon">🎁</div>
-          <h3>Resgatar código promocional</h3>
-          <p>
-            Tem um código promocional? Digite abaixo e descubra seu benefício!
-          </p>
+      <div class="drive-section" id="pen-drives">
+        <div class="drive-heading">
+          <div class="drive-icon">💾</div>
+          <h3>Comprar pen drive</h3>
+          <p>Escolha a capacidade desejada e fale com a SmartTech pelo WhatsApp.</p>
         </div>
 
-        <form class="promo-form" id="promoForm">
-          <input
-            type="text"
-            id="promoCode"
-            maxlength="20"
-            placeholder="Digite seu código promocional"
-            autocomplete="off"
-            required
-          >
-
-          <button class="btn" type="submit">
-            Resgatar código
-          </button>
-        </form>
-
-        <div
-          class="promo-result"
-          id="promoResult"
-          aria-live="polite"
-        >
-          <h4 id="promoResultTitle"></h4>
-          <p id="promoResultDescription"></p>
-        </div>
-
-        <div class="promo-codes">
-          <div class="promo-code-item">
-            <strong>SMARTTECH</strong>
-            <span>2% de desconto</span>
+        <div class="drive-options">
+          <div class="drive-option">
+            <h4>8 GB</h4>
+            <p>Pen drive de 8 GB.</p>
+            <button class="btn" type="button" data-drive="8 GB">
+              Solicitar compra
+            </button>
           </div>
 
-          <div class="promo-code-item">
-            <strong>TECH10%</strong>
-            <span>10% de desconto</span>
+          <div class="drive-option">
+            <h4>16 GB</h4>
+            <p>Pen drive de 16 GB.</p>
+            <button class="btn" type="button" data-drive="16 GB">
+              Solicitar compra
+            </button>
           </div>
 
-          <div class="promo-code-item">
-            <strong>TECHON</strong>
-            <span>1 jogo ou 10 músicas grátis no pen drive</span>
-          </div>
-
-          <div class="promo-code-item">
-            <strong>PS2GAM78</strong>
-            <span>2 jogos de PS2 grátis</span>
-          </div>
-
-          <div class="promo-code-item">
-            <strong>SM4RT2</strong>
-            <span>5% de desconto</span>
+          <div class="drive-option">
+            <h4>32 GB</h4>
+            <p>Pen drive de 32 GB.</p>
+            <button class="btn" type="button" data-drive="32 GB">
+              Solicitar compra
+            </button>
           </div>
         </div>
 
-        <p class="promo-note">
-          Apresente o código válido durante seu atendimento para solicitar o benefício.
+        <p class="drive-note">
+          Consulte os valores e a disponibilidade diretamente pelo WhatsApp.
         </p>
       </div>
     </div>
@@ -821,6 +754,18 @@
             </span>
           </label>
 
+          <div class="promo-field">
+            <h3>🎁 Código promocional</h3>
+            <p>Possui um código promocional? Digite abaixo para incluir no seu atendimento. Campo opcional.</p>
+            <input
+              type="text"
+              id="promoCode"
+              maxlength="20"
+              placeholder="Digite seu código promocional"
+              autocomplete="off"
+            >
+          </div>
+
           <button class="btn" id="submitRepair" type="submit">
             Enviar solicitação pelo WhatsApp
           </button>
@@ -850,7 +795,6 @@
           </div>
           <strong>WhatsApp</strong>
           <p>(38) 99900-9888</p>
-       
           <a class="btn" target="_blank" rel="noopener"
             href="https://wa.me/5538999009888">Conversar</a>
         </div>
@@ -869,7 +813,8 @@
               width="34" height="34" role="img">
               <defs>
                 <linearGradient id="instagramGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#feda75"/>
+                  <stop offset=
+"0%" stop-color="#feda75"/>
                   <stop offset="30%" stop-color="#fa7e1e"/>
                   <stop offset="60%" stop-color="#d62976"/>
                   <stop offset="80%" stop-color="#962fbf"/>
@@ -959,7 +904,7 @@
     measurementId: "G-LX7DRVNFNK"
   };
 
-  const WHATSAPP_NUMBER = "5538999009888";
+  const WHATSAPP_NUMBER = "553899009888";
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -980,54 +925,44 @@
 
   const promotionalCodes = {
     "SMARTTECH": {
-      title: "Código válido! 🎉",
-      description: "Você ganhou 2% de desconto."
+      description: "2% de desconto"
     },
 
     "TECH10%": {
-      title: "Código válido! 🎉",
-      description: "Você ganhou 10% de desconto."
+      description: "10% de desconto"
     },
 
     "TECHON": {
-      title: "Código válido! 🎁",
-      description: "Você ganhou 1 jogo OU 10 músicas grátis no pen drive."
+      description: "1 jogo OU 10 músicas grátis no pen drive"
     },
 
     "PS2GAM78": {
-      title: "Código válido! 🎮",
-      description: "Você ganhou 2 jogos de PS2 grátis."
+      description: "2 jogos de PS2 grátis"
     },
 
     "SM4RT2": {
-      title: "Código válido! 🎉",
-      description: "Você ganhou 5% de desconto."
+      description: "5% de desconto"
     }
   };
 
-  $("promoForm").addEventListener("submit", (event) => {
-    event.preventDefault();
+  // COMPRA DE PEN DRIVE PELO WHATSAPP
 
-    const code = $("promoCode").value.trim().toUpperCase();
-    const result = $("promoResult");
-    const title = $("promoResultTitle");
-    const description = $("promoResultDescription");
+  document.querySelectorAll("[data-drive]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const capacity = button.dataset.drive;
 
-    const promotion = promotionalCodes[code];
+      const message =
+        `Olá, SmartTech! Gostaria de comprar um pen drive de ${capacity}.\n\n` +
+        `Gostaria de consultar o preço e a disponibilidade.`;
 
-    result.className = "promo-result";
+      const url =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-    if (promotion) {
-      result.classList.add("success");
-      title.textContent = promotion.title;
-      description.textContent = promotion.description;
-    } else {
-      result.classList.add("error");
-      title.textContent = "Código não encontrado";
-      description.textContent =
-        "Confira se digitou o código corretamente e tente novamente.";
-    }
+      window.open(url, "_blank");
+    });
   });
+
+  // FORMULÁRIO DE ATENDIMENTO
 
   $("repairForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -1036,6 +971,7 @@
     const phone = $("customerPhone").value.trim();
     const device = $("device").value;
     const description = $("problem").value.trim();
+    const enteredCode = $("promoCode").value.trim().toUpperCase();
 
     if (!name || !phone || !device || !description) {
       showToast("Preencha todos os campos.");
@@ -1050,6 +986,18 @@
     if (!$("termsAccepted").checked) {
       showToast("Aceite os termos para continuar.");
       return;
+    }
+
+    let promotion = null;
+
+    if (enteredCode) {
+      promotion = promotionalCodes[enteredCode];
+
+      if (!promotion) {
+        showToast("Código promocional inválido. Confira e tente novamente.");
+        $("promoCode").focus();
+        return;
+      }
     }
 
     const button = $("submitRepair");
@@ -1072,12 +1020,24 @@
         createdAt: serverTimestamp()
       });
 
+      let promotionalMessage = "";
+
+      if (promotion) {
+        promotionalMessage =
+          `\n\nCódigo promocional utilizado: ${enteredCode}\n` +
+          `Benefício do código: ${promotion.description}`;
+      } else {
+        promotionalMessage =
+          "\n\nCódigo promocional: Não informado.";
+      }
+
       const whatsappMessage =
         `Olá, SmartTech! Gostaria de atendimento.\n\n` +
         `Nome: ${name}\n` +
         `Telefone: ${phone}\n` +
         `Dispositivo: ${device}\n` +
-        `Problema: ${description}`;
+        `Problema: ${description}` +
+        promotionalMessage;
 
       const whatsappURL =
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
