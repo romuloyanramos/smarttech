@@ -223,6 +223,130 @@
       margin-bottom: 6px;
     }
 
+    /* CÓDIGOS PROMOCIONAIS */
+
+    .promo-section {
+      margin-top: 38px;
+      padding: 28px;
+      background: linear-gradient(135deg, #071a32, #0b1424);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .promo-heading {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .promo-heading .promo-icon {
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+
+    .promo-heading h3 {
+      color: var(--cyan);
+      font-size: 25px;
+      margin-bottom: 6px;
+    }
+
+    .promo-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .promo-form {
+      display: flex;
+      gap: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .promo-form input {
+      flex: 1;
+      min-width: 0;
+      text-transform: uppercase;
+    }
+
+    .promo-form button {
+      white-space: nowrap;
+    }
+
+    .promo-result {
+      display: none;
+      max-width: 600px;
+      margin: 20px auto 0;
+      padding: 18px;
+      background: #07101e;
+      border: 1px solid var(--cyan);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .promo-result.success {
+      display: block;
+      border-color: #00c878;
+    }
+
+    .promo-result.error {
+      display: block;
+      border-color: #ff6262;
+    }
+
+    .promo-result h4 {
+      margin-bottom: 6px;
+      font-size: 17px;
+    }
+
+    .promo-result.success h4 {
+      color: #00e69a;
+    }
+
+    .promo-result.error h4 {
+      color: #ff7777;
+    }
+
+    .promo-result p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .promo-codes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .promo-code-item {
+      background: rgba(7, 16, 30, .8);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 8px;
+      text-align: center;
+    }
+
+    .promo-code-item strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      margin-bottom: 5px;
+    }
+
+    .promo-code-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .promo-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      margin-top: 17px;
+    }
+
     .about {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -411,6 +535,10 @@
       .grid { grid-template-columns: repeat(2, 1fr); }
       .about, .legal-grid { grid-template-columns: 1fr; }
       nav { gap: 12px; }
+
+      .promo-codes {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     @media(max-width: 560px) {
@@ -440,6 +568,20 @@
 
       .field.full { grid-column: auto; }
       .repair-box { padding: 18px; }
+
+      .promo-section { padding: 20px 14px; }
+
+      .promo-form {
+        flex-direction: column;
+      }
+
+      .promo-form button {
+        width: 100%;
+      }
+
+      .promo-codes {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   </style>
 </head>
@@ -538,6 +680,73 @@
           <h3>Suporte técnico</h3>
           <p>Ajuda com dúvidas, ajustes e dificuldades do dia a dia.</p>
         </article>
+      </div>
+
+      <!-- RESGATE DE CÓDIGOS PROMOCIONAIS -->
+
+      <div class="promo-section" id="codigos-promocionais">
+        <div class="promo-heading">
+          <div class="promo-icon">🎁</div>
+          <h3>Resgatar código promocional</h3>
+          <p>
+            Tem um código promocional? Digite abaixo e descubra seu benefício!
+          </p>
+        </div>
+
+        <form class="promo-form" id="promoForm">
+          <input
+            type="text"
+            id="promoCode"
+            maxlength="20"
+            placeholder="Digite seu código promocional"
+            autocomplete="off"
+            required
+          >
+
+          <button class="btn" type="submit">
+            Resgatar código
+          </button>
+        </form>
+
+        <div
+          class="promo-result"
+          id="promoResult"
+          aria-live="polite"
+        >
+          <h4 id="promoResultTitle"></h4>
+          <p id="promoResultDescription"></p>
+        </div>
+
+        <div class="promo-codes">
+          <div class="promo-code-item">
+            <strong>SMARTTECH</strong>
+            <span>2% de desconto</span>
+          </div>
+
+          <div class="promo-code-item">
+            <strong>TECH10%</strong>
+            <span>10% de desconto</span>
+          </div>
+
+          <div class="promo-code-item">
+            <strong>TECHON</strong>
+            <span>1 jogo ou 10 músicas grátis no pen drive</span>
+          </div>
+
+          <div class="promo-code-item">
+            <strong>PS2GAM78</strong>
+            <span>2 jogos de PS2 grátis</span>
+          </div>
+
+          <div class="promo-code-item">
+            <strong>SM4RT2</strong>
+            <span>5% de desconto</span>
+          </div>
+        </div>
+
+        <p class="promo-note">
+          Apresente o código válido durante seu atendimento para solicitar o benefício.
+        </p>
       </div>
     </div>
   </section>
@@ -641,6 +850,7 @@
           </div>
           <strong>WhatsApp</strong>
           <p>(38) 99900-9888</p>
+       
           <a class="btn" target="_blank" rel="noopener"
             href="https://wa.me/5538999009888">Conversar</a>
         </div>
@@ -766,6 +976,59 @@
     }, 3500);
   }
 
+  // CÓDIGOS PROMOCIONAIS
+
+  const promotionalCodes = {
+    "SMARTTECH": {
+      title: "Código válido! 🎉",
+      description: "Você ganhou 2% de desconto."
+    },
+
+    "TECH10%": {
+      title: "Código válido! 🎉",
+      description: "Você ganhou 10% de desconto."
+    },
+
+    "TECHON": {
+      title: "Código válido! 🎁",
+      description: "Você ganhou 1 jogo OU 10 músicas grátis no pen drive."
+    },
+
+    "PS2GAM78": {
+      title: "Código válido! 🎮",
+      description: "Você ganhou 2 jogos de PS2 grátis."
+    },
+
+    "SM4RT2": {
+      title: "Código válido! 🎉",
+      description: "Você ganhou 5% de desconto."
+    }
+  };
+
+  $("promoForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const code = $("promoCode").value.trim().toUpperCase();
+    const result = $("promoResult");
+    const title = $("promoResultTitle");
+    const description = $("promoResultDescription");
+
+    const promotion = promotionalCodes[code];
+
+    result.className = "promo-result";
+
+    if (promotion) {
+      result.classList.add("success");
+      title.textContent = promotion.title;
+      description.textContent = promotion.description;
+    } else {
+      result.classList.add("error");
+      title.textContent = "Código não encontrado";
+      description.textContent =
+        "Confira se digitou o código corretamente e tente novamente.";
+    }
+  });
+
   $("repairForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -779,7 +1042,6 @@
       return;
     }
 
-    
     if (name.length < 2 || description.length < 5) {
       showToast("Confira o nome e a descrição do problema.");
       return;
