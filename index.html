@@ -223,72 +223,6 @@
       margin-bottom: 6px;
     }
 
-    .drive-section {
-      margin-top: 38px;
-      padding: 28px;
-      background: linear-gradient(135deg, #071a32, #0b1424);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-    }
-
-    .drive-heading {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .drive-heading .drive-icon {
-      font-size: 38px;
-      margin-bottom: 8px;
-    }
-
-    .drive-heading h3 {
-      color: var(--cyan);
-      font-size: 25px;
-      margin-bottom: 6px;
-    }
-
-    .drive-heading p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .drive-options {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .drive-option {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .drive-option h4 {
-      color: var(--cyan);
-      font-size: 22px;
-      margin-bottom: 6px;
-    }
-
-    .drive-option p {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 15px;
-    }
-
-    .drive-option .btn {
-      width: 100%;
-    }
-
-    .drive-note {
-      color: var(--muted);
-      text-align: center;
-      font-size: 12px;
-      margin-top: 17px;
-    }
-
     .about {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -387,17 +321,26 @@
       text-decoration: underline;
     }
 
-    .promo-field {
-      margin: 20px 0;
-      padding: 18px;
+    .price-note {
       background: #071a32;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
+      padding: 13px;
+      margin-bottom: 15px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .promo-field {
+      border: 1px solid var(--border);
+      background: #071a32;
+      border-radius: 11px;
+      padding: 18px;
+      margin-top: 10px;
     }
 
     .promo-field h3 {
       color: var(--cyan);
-      font-size: 17px;
       margin-bottom: 5px;
     }
 
@@ -405,6 +348,27 @@
       color: var(--muted);
       font-size: 13px;
       margin-bottom: 12px;
+    }
+
+    .promo-status {
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .promo-status.success { color: #00e69a; }
+    .promo-status.error { color: #ff7777; }
+
+    .pendrive-section {
+      background: linear-gradient(120deg, #071a32, #0b2543);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pendrive-section .section-title { margin-bottom: 15px; }
+
+    .pendrive-section .section-title p {
+      max-width: 650px;
+      margin: auto;
     }
 
     .contact-grid {
@@ -493,11 +457,7 @@
       text-align: center;
     }
 
-    button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-      transform: none;
-    }
+    [hidden] { display: none !important; }
 
     @media(max-width: 800px) {
       .grid { grid-template-columns: repeat(2, 1fr); }
@@ -526,15 +486,12 @@
 
       .hero { padding: 60px 0; }
 
-      .grid, .contact-grid, .form-grid,
-      .drive-options {
+      .grid, .contact-grid, .form-grid {
         grid-template-columns: 1fr;
       }
 
       .field.full { grid-column: auto; }
       .repair-box { padding: 18px; }
-
-      .drive-section { padding: 20px 14px; }
     }
   </style>
 </head>
@@ -635,51 +592,16 @@
         </article>
 
         <article class="card">
-          <div class="card-icon">💾</div>
-          <h3>Pen drives</h3>
-          <p>Opções de 8 GB, 16 GB e 32 GB. Escolha a capacidade e solicite sua compra.</p>
-          <a class="btn btn-outline" href="#pen-drives" style="margin-top:15px;">
-            Ver pen drives
-          </a>
+          <div class="card-icon">🎵</div>
+          <h3>Músicas</h3>
+          <p>100 músicas por R$ 10,00 para colocar no seu pen drive.</p>
         </article>
-      </div>
 
-      <div class="drive-section" id="pen-drives">
-        <div class="drive-heading">
-          <div class="drive-icon">💾</div>
-          <h3>Comprar pen drive</h3>
-          <p>Escolha a capacidade desejada e fale com a SmartTech pelo WhatsApp.</p>
-        </div>
-
-        <div class="drive-options">
-          <div class="drive-option">
-            <h4>8 GB</h4>
-            <p>Pen drive de 8 GB.</p>
-            <button class="btn" type="button" data-drive="8 GB">
-              Solicitar compra
-            </button>
-          </div>
-
-          <div class="drive-option">
-            <h4>16 GB</h4>
-            <p>Pen drive de 16 GB.</p>
-            <button class="btn" type="button" data-drive="16 GB">
-              Solicitar compra
-            </button>
-          </div>
-
-          <div class="drive-option">
-            <h4>32 GB</h4>
-            <p>Pen drive de 32 GB.</p>
-            <button class="btn" type="button" data-drive="32 GB">
-              Solicitar compra
-            </button>
-          </div>
-        </div>
-
-        <p class="drive-note">
-          Consulte os valores e a disponibilidade diretamente pelo WhatsApp.
-        </p>
+        <article class="card">
+          <div class="card-icon">🕹️</div>
+          <h3>Jogos</h3>
+          <p>Jogos por R$ 2,00 cada para colocar no seu pen drive.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -706,8 +628,8 @@
   <section id="conserto">
     <div class="container">
       <div class="section-title">
-        <h2>Consertar dispositivo</h2>
-        <p>Preencha os dados para solicitar atendimento.</p>
+        <h2>Solicitar atendimento</h2>
+        <p>Preencha os dados e escolha o serviço desejado.</p>
       </div>
 
       <div class="repair-box">
@@ -726,8 +648,19 @@
             </div>
 
             <div class="field full">
+              <label for="serviceType">Qual serviço deseja?</label>
+              <select id="serviceType" required>
+                <option value="">Selecione o serviço</option>
+                <option value="Assistência técnica">Assistência técnica</option>
+                <option value="Músicas">Músicas</option>
+                <option value="Jogos">Jogos</option>
+                <option value="Músicas e jogos">Músicas e jogos</option>
+              </select>
+            </div>
+
+            <div class="field full" id="deviceField" hidden>
               <label for="device">Qual dispositivo precisa de atendimento?</label>
-              <select id="device" required>
+              <select id="device">
                 <option value="">Selecione o dispositivo</option>
                 <option>Celular</option>
                 <option>Notebook</option>
@@ -737,11 +670,93 @@
               </select>
             </div>
 
-            <div class="field full">
+            <div class="field full" id="problemField" hidden>
               <label for="problem">Conte o que está acontecendo</label>
-              <textarea id="problem" maxlength="1000" required
+              <textarea id="problem" maxlength="1000"
                 placeholder="Descreva o problema do dispositivo..."></textarea>
             </div>
+
+            <div class="field full" id="consoleField" hidden>
+              <label for="consoleType">Qual é o console?</label>
+              <select id="consoleType">
+                <option value="">Selecione o console</option>
+                <option>PlayStation 2</option>
+                <option>PlayStation 3</option>
+                <option>PlayStation 4</option>
+                <option>PlayStation 5</option>
+                <option>Xbox 360</option>
+                <option>Xbox One</option>
+                <option>Xbox Series</option>
+                <option>Nintendo</option>
+                <option>Outro</option>
+              </select>
+            </div>
+
+            <div class="field full" id="otherConsoleField" hidden>
+              <label for="otherConsole">Informe o console</label>
+              <input id="otherConsole" type="text"
+                placeholder="Digite o modelo do console">
+            </div>
+
+            <div class="field full" id="gameField" hidden>
+              <label for="gameName">Nome do jogo</label>
+              <input id="gameName" type="text"
+                placeholder="Digite o nome do jogo desejado">
+            </div>
+
+            <div class="field full" id="musicField" hidden>
+              <label for="musicQuantity">Quantidade de músicas</label>
+              <input id="musicQuantity" type="number" min="1"
+                placeholder="Ex.: 100">
+              <p class="form-message">Preço: R$ 10,00 por 100 músicas.</p>
+            </div>
+
+            <div class="field full" id="pendriveField" hidden>
+              <label for="pendriveStatus">Você já tem um pen drive?</label>
+              <select id="pendriveStatus">
+                <option value="">Selecione uma opção</option>
+                <option value="Já tenho">Sim, já tenho</option>
+                <option value="Não tenho">Não tenho</option>
+              </select>
+            </div>
+
+            <div class="field full" id="ownCapacityField" hidden>
+              <label for="pendriveCapacity">Qual é a capacidade do seu pen drive?</label>
+              <select id="pendriveCapacity">
+                <option value="">Selecione a capacidade</option>
+                <option>8GB</option>
+                <option>16GB</option>
+                <option>32GB</option>
+                <option>Outra capacidade</option>
+              </select>
+            </div>
+
+            <div class="field full" id="buyCapacityField" hidden>
+              <label for="buyCapacity">Qual pen drive deseja comprar?</label>
+              <select id="buyCapacity">
+                <option value="">Selecione a capacidade desejada</option>
+                <option>8GB</option>
+                <option>16GB</option>
+                <option>32GB</option>
+              </select>
+              <p class="form-message">
+                A compra do pen drive será necessária para colocar os jogos ou músicas.
+                Consulte o preço e a disponibilidade pelo WhatsApp.
+              </p>
+            </div>
+          </div>
+
+          <div class="promo-field">
+            <h3>🎁 Código promocional</h3>
+            <p>Tem um código promocional? Digite aqui para utilizar seu benefício.</p>
+            <input
+              type="text"
+              id="promoCode"
+              maxlength="20"
+              placeholder="Digite seu código"
+              autocomplete="off"
+            >
+            <div class="promo-status" id="promoStatus" aria-live="polite"></div>
           </div>
 
           <label class="terms-accept">
@@ -753,18 +768,6 @@
               <a href="privacidade.html">Política de Privacidade</a>.
             </span>
           </label>
-
-          <div class="promo-field">
-            <h3>🎁 Código promocional</h3>
-            <p>Possui um código promocional? Digite abaixo para incluir no seu atendimento. Campo opcional.</p>
-            <input
-              type="text"
-              id="promoCode"
-              maxlength="20"
-              placeholder="Digite seu código promocional"
-              autocomplete="off"
-            >
-          </div>
 
           <button class="btn" id="submitRepair" type="submit">
             Enviar solicitação pelo WhatsApp
@@ -813,8 +816,7 @@
               width="34" height="34" role="img">
               <defs>
                 <linearGradient id="instagramGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset=
-"0%" stop-color="#feda75"/>
+                  <stop offset="0%" stop-color="#feda75"/>
                   <stop offset="30%" stop-color="#fa7e1e"/>
                   <stop offset="60%" stop-color="#d62976"/>
                   <stop offset="80%" stop-color="#962fbf"/>
@@ -869,6 +871,47 @@
       </div>
     </div>
   </section>
+
+  <!-- COMPRAR PEN DRIVE -->
+
+  <section class="pendrive-section" id="comprar-pendrive">
+    <div class="container">
+      <div class="section-title">
+        <h2>Comprar pen drive</h2>
+        <p>
+          Precisa de um pen drive para colocar seus jogos ou músicas?
+          Consulte as capacidades disponíveis e os preços pelo WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">💾</div>
+          <h3>Pen drive 8GB</h3>
+          <p>Consulte o preço e a disponibilidade.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">💾</div>
+          <h3>Pen drive 16GB</h3>
+          <p>Consulte o preço e a disponibilidade.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">💾</div>
+          <h3>Pen drive 32GB</h3>
+          <p>Consulte o preço e a disponibilidade.</p>
+        </article>
+      </div>
+
+      <div class="actions" style="justify-content:center; margin-top:25px;">
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://wa.me/5538999009888?text=Ol%C3%A1%2C%20SmartTech!%20Gostaria%20de%20consultar%20os%20pre%C3%A7os%20e%20a%20disponibilidade%20dos%20pen%20drives.">
+          Consultar pelo WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -895,7 +938,7 @@
   } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyBYrYZXhGNUH37y6AhHnbAAa0AH9Ec4rME",
+    apiKey: "AIzaSyBYrYZXhGNU37y6AhHnbAAa0AH9Ec4rME",
     authDomain: "smarttech-site.firebaseapp.com",
     projectId: "smarttech-site",
     storageBucket: "smarttech-site.firebasestorage.app",
@@ -904,7 +947,7 @@
     measurementId: "G-LX7DRVNFNK"
   };
 
-  const WHATSAPP_NUMBER = "553899009888";
+  const WHATSAPP_NUMBER = "5538999009888";
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
@@ -921,83 +964,231 @@
     }, 3500);
   }
 
-  // CÓDIGOS PROMOCIONAIS
-
   const promotionalCodes = {
     "SMARTTECH": {
       description: "2% de desconto"
     },
-
     "TECH10%": {
       description: "10% de desconto"
     },
-
     "TECHON": {
       description: "1 jogo OU 10 músicas grátis no pen drive"
     },
-
     "PS2GAM78": {
       description: "2 jogos de PS2 grátis"
     },
-
     "SM4RT2": {
       description: "5% de desconto"
     }
   };
 
-  // COMPRA DE PEN DRIVE PELO WHATSAPP
+  let appliedPromotion = null;
 
-  document.querySelectorAll("[data-drive]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const capacity = button.dataset.drive;
-
-      const message =
-        `Olá, SmartTech! Gostaria de comprar um pen drive de ${capacity}.\n\n` +
-        `Gostaria de consultar o preço e a disponibilidade.`;
-
-      const url =
-        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-      window.open(url, "_blank");
-    });
+  $("promoCode").addEventListener("input", () => {
+    appliedPromotion = null;
+    $("promoStatus").textContent = "";
+    $("promoStatus").className = "promo-status";
   });
 
-  // FORMULÁRIO DE ATENDIMENTO
+  $("promoCode").addEventListener("change", () => {
+    const code = $("promoCode").value.trim().toUpperCase();
+    const promotion = promotionalCodes[code];
+
+    if (!code) {
+      appliedPromotion = null;
+      $("promoStatus").textContent = "";
+      $("promoStatus").className = "promo-status";
+      return;
+    }
+
+    if (promotion) {
+      appliedPromotion = {
+        code,
+        description: promotion.description
+      };
+
+      $("promoStatus").textContent =
+        `Código válido! Benefício: ${promotion.description}`;
+
+      $("promoStatus").className = "promo-status success";
+    } else {
+      appliedPromotion = null;
+
+      $("promoStatus").textContent =
+        "Código inválido. Confira e tente novamente.";
+
+      $("promoStatus").className = "promo-status error";
+    }
+  });
+
+  function updateServiceFields() {
+    const service = $("serviceType").value;
+
+    const isRepair = service === "Assistência técnica";
+    const hasGames = service === "Jogos" || service === "Músicas e jogos";
+    const hasMusic = service === "Músicas" || service === "Músicas e jogos";
+    const hasMedia = hasGames || hasMusic;
+
+    $("deviceField").hidden = !isRepair;
+    $("problemField").hidden = !isRepair;
+    $("consoleField").hidden = !hasGames;
+    $("gameField").hidden = !hasGames;
+    $("musicField").hidden = !hasMusic;
+    $("pendriveField").hidden = !hasMedia;
+
+    $("device").required = isRepair;
+    $("problem").required = isRepair;
+    $("consoleType").required = hasGames;
+    $("gameName").required = hasGames;
+    $("musicQuantity").required = hasMusic;
+    $("pendriveStatus").required = hasMedia;
+
+    if (!isRepair) {
+      $("device").value = "";
+      $("problem").value = "";
+    }
+
+    if (!hasGames) {
+      $("consoleType").value = "";
+      $("otherConsole").value = "";
+      $("gameName").value = "";
+      $("otherConsoleField").hidden = true;
+    }
+
+    if (!hasMusic) {
+      $("musicQuantity").value = "";
+    }
+
+    if (!hasMedia) {
+      $("pendriveStatus").value = "";
+      $("pendriveCapacity").value = "";
+      $("buyCapacity").value = "";
+      $("ownCapacityField").hidden = true;
+      $("buyCapacityField").hidden = true;
+    }
+  }
+
+  $("serviceType").addEventListener("change", updateServiceFields);
+
+  $("consoleType").addEventListener("change", () => {
+    const isOther = $("consoleType").value === "Outro";
+
+    $("otherConsoleField").hidden = !isOther;
+    $("otherConsole").required = isOther;
+
+    if (!isOther) $("otherConsole").value = "";
+  });
+
+  $("pendriveStatus").addEventListener("change", () => {
+    const hasPendrive = $("pendriveStatus").value === "Já tenho";
+    const hasNoPendrive = $("pendriveStatus").value === "Não tenho";
+
+    $("ownCapacityField").hidden = !hasPendrive;
+    $("buyCapacityField").hidden = !hasNoPendrive;
+
+    $("pendriveCapacity").required = hasPendrive;
+    $("buyCapacity").required = hasNoPendrive;
+
+    if (!hasPendrive) $("pendriveCapacity").value = "";
+    if (!hasNoPendrive) $("buyCapacity").value = "";
+  });
+
+  updateServiceFields();
 
   $("repairForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const name = $("customerName").value.trim();
     const phone = $("customerPhone").value.trim();
-    const device = $("device").value;
-    const description = $("problem").value.trim();
-    const enteredCode = $("promoCode").value.trim().toUpperCase();
+    const service = $("serviceType").value;
 
-    if (!name || !phone || !device || !description) {
-      showToast("Preencha todos os campos.");
+    const isRepair = service === "Assistência técnica";
+    const hasGames = service === "Jogos" || service === "Músicas e jogos";
+    const hasMusic = service === "Músicas" || service === "Músicas e jogos";
+    const hasMedia = hasGames || hasMusic;
+
+    const device = isRepair ? $("device").value : "";
+    const problem = isRepair ? $("problem").value.trim() : "";
+
+    const consoleType = hasGames ? $("consoleType").value : "";
+    const otherConsole = consoleType === "Outro"
+      ? $("otherConsole").value.trim()
+      : "";
+
+    const gameName = hasGames ? $("gameName").value.trim() : "";
+    const musicQuantity = hasMusic ? $("musicQuantity").value : "";
+
+    const pendriveStatus = hasMedia ? $("pendriveStatus").value : "";
+    const pendriveCapacity = pendriveStatus === "Já tenho"
+      ? $("pendriveCapacity").value
+      : "";
+
+    const buyCapacity = pendriveStatus === "Não tenho"
+      ? $("buyCapacity").value
+      : "";
+
+    const promoInput = $("promoCode").value.trim().toUpperCase();
+
+    if (!name || !phone || !service) {
+      showToast("Preencha seu nome, telefone e escolha o serviço.");
       return;
     }
 
-    if (name.length < 2 || description.length < 5) {
-      showToast("Confira o nome e a descrição do problema.");
+    if (isRepair && (!device || problem.length < 5)) {
+      showToast("Informe o dispositivo e descreva o problema.");
       return;
+    }
+
+    if (hasGames && (!consoleType || !gameName)) {
+      showToast("Informe o console e o nome do jogo.");
+      return;
+    }
+
+    if (consoleType === "Outro" && !otherConsole) {
+      showToast("Informe o modelo do console.");
+      return;
+    }
+
+    if (hasMusic && (!musicQuantity || Number(musicQuantity) < 1)) {
+      showToast("Informe uma quantidade válida de músicas.");
+      return;
+    }
+
+    if (hasMedia && !pendriveStatus) {
+      showToast("Informe se você já tem um pen drive.");
+      return;
+    }
+
+    if (pendriveStatus === "Já tenho" && !pendriveCapacity) {
+      showToast("Informe a capacidade do seu pen drive.");
+      return;
+    }
+
+    if (pendriveStatus === "Não tenho" && !buyCapacity) {
+      showToast("Escolha a capacidade do pen drive que deseja comprar.");
+      return;
+    }
+
+    if (promoInput && !promotionalCodes[promoInput]) {
+      showToast("O código promocional informado é inválido.");
+      $("promoStatus").textContent =
+        "Código inválido. Confira e tente novamente.";
+      $("promoStatus").className = "promo-status error";
+      return;
+    }
+
+    if (promoInput && !appliedPromotion) {
+      const promotion = promotionalCodes[promoInput];
+
+      appliedPromotion = {
+        code: promoInput,
+        description: promotion.description
+      };
     }
 
     if (!$("termsAccepted").checked) {
       showToast("Aceite os termos para continuar.");
       return;
-    }
-
-    let promotion = null;
-
-    if (enteredCode) {
-      promotion = promotionalCodes[enteredCode];
-
-      if (!promotion) {
-        showToast("Código promocional inválido. Confira e tente novamente.");
-        $("promoCode").focus();
-        return;
-      }
     }
 
     const button = $("submitRepair");
@@ -1010,34 +1201,77 @@
     const whatsappWindow = window.open("about:blank", "_blank");
 
     try {
-      await addDoc(collection(db, "tickets"), {
+      const ticketData = {
         name,
         phone,
+        service,
         device,
-        description,
+        description: problem,
+        consoleType,
+        otherConsole,
+        gameName,
+        musicQuantity,
+        pendriveStatus,
+        pendriveCapacity,
+        buyPendrive: pendriveStatus === "Não tenho" ? "Sim" : "",
+        buyCapacity,
+        promotionalCode: appliedPromotion ? appliedPromotion.code : "",
+        promotionBenefit: appliedPromotion ? appliedPromotion.description : "",
         status: "Pendente",
         termsAccepted: true,
         createdAt: serverTimestamp()
-      });
+      };
 
-      let promotionalMessage = "";
+      await addDoc(collection(db, "tickets"), ticketData);
 
-      if (promotion) {
-        promotionalMessage =
-          `\n\nCódigo promocional utilizado: ${enteredCode}\n` +
-          `Benefício do código: ${promotion.description}`;
-      } else {
-        promotionalMessage =
-          "\n\nCódigo promocional: Não informado.";
-      }
-
-      const whatsappMessage =
+      let whatsappMessage =
         `Olá, SmartTech! Gostaria de atendimento.\n\n` +
         `Nome: ${name}\n` +
         `Telefone: ${phone}\n` +
-        `Dispositivo: ${device}\n` +
-        `Problema: ${description}` +
-        promotionalMessage;
+        `Serviço: ${service}\n`;
+
+      if (isRepair) {
+        whatsappMessage +=
+          `Dispositivo: ${device}\n` +
+          `Problema: ${problem}\n`;
+      }
+
+      if (hasGames) {
+        whatsappMessage +=
+          `Console: ${consoleType === "Outro" ? otherConsole : consoleType}\n` +
+          `Jogo desejado: ${gameName}\n` +
+          `Quantidade de jogos: 1\n` +
+          `Preço por jogo: R$ 2,00\n`;
+      }
+
+      if (hasMusic) {
+        whatsappMessage +=
+          `Quantidade de músicas: ${musicQuantity}\n` +
+          `Preço: R$ 10,00 por 100 músicas\n`;
+      }
+
+      if (hasMedia) {
+        whatsappMessage +=
+          `Pen drive: ${pendriveStatus}\n`;
+
+        if (pendriveStatus === "Já tenho") {
+          whatsappMessage +=
+            `Capacidade do pen drive: ${pendriveCapacity}\n`;
+        } else {
+          whatsappMessage +=
+            `Deseja comprar pen drive: Sim\n` +
+            `Capacidade desejada: ${buyCapacity}\n`;
+        }
+      }
+
+      if (appliedPromotion) {
+        whatsappMessage +=
+          `\nCódigo promocional utilizado: ${appliedPromotion.code}\n` +
+          `Benefício: ${appliedPromotion.description}\n`;
+      }
+
+      whatsappMessage +=
+        `\nAceitou os Termos de Uso e a Política de Privacidade: Sim`;
 
       const whatsappURL =
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
@@ -1050,6 +1284,12 @@
 
       message.textContent = "Solicitação registrada!";
       $("repairForm").reset();
+
+      appliedPromotion = null;
+      $("promoStatus").textContent = "";
+      $("promoStatus").className = "promo-status";
+
+      updateServiceFields();
 
     } catch (error) {
       console.error(error);
